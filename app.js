@@ -1,77 +1,123 @@
 const express = require("express");
 const app = express();
-const port = 3000;
-app.use(express.urlencoded({ extended: true }));
-app.set("view engine", "ejs");
-app.use(express.static('public'))
-const Mydata = require("./models/Shema");
+const port = 3001;
 const mongoose = require("mongoose");
+app.use(express.urlencoded({ extended: true }));
+const User = require("./models/customerSchema");
+var moment = require("moment")
+app.set("view engine", "ejs");
+app.use(express.static("public"));
 
-// auto refresh
 
- 
+var methodOverride = require('method-override')
+app.use(methodOverride('_method'))
+
+
+// Auto refresh
 const path = require("path");
 const livereload = require("livereload");
 const liveReloadServer = livereload.createServer();
-liveReloadServer.watch(path.join(__dirname, 'public'));
- 
- 
+liveReloadServer.watch(path.join(__dirname, "public"));
+
 const connectLivereload = require("connect-livereload");
 app.use(connectLivereload());
- 
+
 liveReloadServer.server.once("connection", () => {
   setTimeout(() => {
     liveReloadServer.refresh("/");
   }, 100);
 });
 
-// -----------
-
+// GET Requst
 app.get("/", (req, res) => {
-  res.render("index" , {home : "Home Page"})
-});
-
-
-
-app.get("/user/view.html", (req, res) => {
-   res.render("user/view" , {view : "View Page"})
-});
-app.get("/user/add.html", (req, res) => {
-   res.render("user/add" , {add : "Add Customers Page"})
-});
-app.get("/user/edit.html", (req, res) => {
-   res.render("user/edit" , {edit : "Edit Page"})
-});
-
-app.listen(port, () => {
-  console.log(`http://localhost:${port}/`);
-});
-
-mongoose
-  .connect(
-    "mongodb+srv://devmostafa:Z4nCarCWUnFnXMwu@dashboard.7j3qwmb.mongodb.net/?appName=dashboard"
-  )
-  .then(() => {
-    app.get("/", (req, res) => {
-      res.sendFile("./views/home.html", { root: __dirname });
-    });
-  })
-  .catch((err) => {
-    console.log(err);
-  });
-
-
-
-app.post("/", (req, res) => {
-  console.log(req.body);
-  const mydata = new Mydata(req.body);
-
-  mydata
-    .save()
+  // result ==> array of objects
+  console.log("--------------------------------------------");
+  User.find()
     .then((result) => {
-      res.redirect("/index.html");
+      res.render("index", { arr: result , moment : moment});
     })
     .catch((err) => {
       console.log(err);
     });
 });
+
+
+
+
+app.get("/user/add.html", (req, res) => {
+  res.render("user/add");
+});
+
+app.get("/edit/:id", (req, res) => {
+User.findById(req.params.id)
+    .then((result) => { 
+      res.render("user/edit", {obj: result , moment : moment });
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+});
+
+
+
+app.get("/view/:id", (req, res) => {
+  
+  // result ==> object
+  User.findById(req.params.id)
+    .then((result) => { 
+      res.render("user/view", {obj: result , moment : moment });
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+
+  
+});
+
+
+
+
+// POST Requst
+app.post("/user/add.html", (req, res) => {
+  const user = new User(req.body);
+  user
+    .save()
+    .then(() => {
+      res.redirect("/");
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+});
+
+
+
+// Delete Request
+
+app.delete("/edit/:id", (req, res) => {
+  User.deleteOne({ _id : req.params.id})
+  .then((result) => {
+    res.redirect("/");
+    console.log(result)
+  }
+  ).catch((err) => {
+    console.log(err)
+  }
+  )
+});
+
+
+
+
+mongoose
+   .connect(
+    "mongodb+srv://devmostafa:Z4nCarCWUnFnXMwu@dashboard.7j3qwmb.mongodb.net/?appName=dashboard"
+  )
+  .then(() => {
+    app.listen(port, () => {
+      console.log(`http://localhost:${port}/`);
+    });
+  })
+  .catch((err) => {
+    console.log(err);
+  });

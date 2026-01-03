@@ -6,7 +6,7 @@
       rel="stylesheet"
       href="../bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"
     />
-    <!-- <link rel="shortcut icon" href="../img/ali.png" type="image/x-icon"> -->
+    <link rel="shortcut icon" href="../img/ali.png" type="image/x-icon">
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,32 +16,31 @@
       content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
     />
     <meta name="generator" content="Hugo 0.112.5" />
-    <title> <%= add %> </title>
+    <title>Home page</title>
 
     <link href="../css/bootstrap.min.css" rel="stylesheet" />
-<link rel="stylesheet" href="../css/dark-light.css">
+
+    <link rel="stylesheet" href="../css/dark-light.css">
 
     <!-- Custom styles for this template -->
     <link href="../css/sidebars.css" rel="stylesheet" />
     <link rel="stylesheet" href="../css/myStyle.css" />
   </head>
   <body>
-    <!-- Dark-Light Mode Component -->
-     <%- include('../components/dark-light.ejs') %>
+    <%- include('../Components/dark-light.ejs') %>
+
 
     <main class="d-flex flex-nowrap">
-     <!-- Side Bar Component -->
-
-      <%- include('../components/sidebar.ejs', {currentPage : "add"}) %>
+      <%- include('../Components/sidebar.ejs', {currentPage: "add"}) %>
 
       <section class="w-100">
-       <!-- to include the component (NavBar) -->
-        <%- include('../components/NavBar.ejs') %>
+        <%- include('../Components/navbar.ejs') %>
 
-        <form class="mx-0 row gx-3 gy-4 mt-3">
+        <form action="/user/add.html" method="post" class="mx-0 row gx-3 gy-4 mt-3">
           <div class="col-md-6">
             <label for="inputfirstName4" class="form-label">First Name:</label>
             <input
+            name="fireName"
               placeholder="Ali..."
               type="text"
               class="form-control"
@@ -51,6 +50,7 @@
           <div class="col-md-6">
             <label for="inputlastName4" class="form-label">Last Name:</label>
             <input
+            name="lastName"
               placeholder="Hassan..."
               type="text"
               class="form-control"
@@ -61,6 +61,7 @@
           <div class="col-md-6">
             <label for="inputemail4" class="form-label">Email:</label>
             <input
+            name="email"
               placeholder="ali@gmail.com"
               type="email"
               class="form-control"
@@ -70,6 +71,7 @@
           <div class="col-md-6">
             <label for="inputtele4" class="form-label">Telephone:</label>
             <input
+            name="phoneNumber"
               placeholder="011987899"
               type="number"
               class="form-control"
@@ -81,6 +83,7 @@
             <div class="col-md-6">
               <label for="inputage4" class="form-label">Age:</label>
               <input
+              name="age"
                 placeholder="Your Age: ..."
                 type="number"
                 class="form-control"
@@ -92,7 +95,7 @@
           <div>
             <div class="col-md-6">
               <label for="inputCountry" class="form-label">Country:</label>
-              <select id="inputCountry" class="form-select">
+              <select name="country" id="inputCountry" class="form-select">
                 <option selected hidden disabled>Choose here ...</option>
 
                 <option>Morocco</option>
@@ -104,7 +107,7 @@
           <div>
             <div class="col-md-6">
               <label for="inputGender" class="form-label">Gender:</label>
-              <select id="inputGender" class="form-select">
+              <select name="gender" id="inputGender" class="form-select">
                 <option selected hidden disabled>Choose here ...</option>
                 <option>Male</option>
                 <option>Female</option>
