@@ -79,9 +79,9 @@ app.get("/view/:id", (req, res) => {
 
 // POST Requst
 app.post("/user/add.html", (req, res) => {
-  const user = new User(req.body);
-  user
-    .save()
+  
+  User
+    .create(req.body)
     .then(() => {
       res.redirect("/");
     })
@@ -96,6 +96,19 @@ app.post("/user/add.html", (req, res) => {
 
 app.delete("/edit/:id", (req, res) => {
   User.deleteOne({ _id : req.params.id})
+  .then((result) => {
+    res.redirect("/");
+    console.log(result)
+  }
+  ).catch((err) => {
+    console.log(err)
+  }
+  )
+});
+
+// PUT Request
+app.put("/edit/:id", (req, res) => {
+  User.updateOne({ _id : req.params.id} , req.body)
   .then((result) => {
     res.redirect("/");
     console.log(result)

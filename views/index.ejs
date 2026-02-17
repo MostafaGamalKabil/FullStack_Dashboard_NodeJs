@@ -6,7 +6,7 @@
       rel="stylesheet"
       href="./bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"
     />
-    <link rel="shortcut icon" href="./img/ali.png" type="image/x-icon">
+    <link rel="shortcut icon" href="./img/ali.png" type="image/x-icon" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="" />
@@ -19,7 +19,7 @@
 
     <link href="./css/bootstrap.min.css" rel="stylesheet" />
 
-    <link rel="stylesheet" href="./css/dark-light.css">
+    <link rel="stylesheet" href="./css/dark-light.css" />
 
     <!-- Custom styles for this template -->
     <link href="./css/sidebars.css" rel="stylesheet" />
@@ -32,12 +32,15 @@
       <%- include('./Components/sidebar.ejs', {currentPage: "index"}) %>
 
       <section class="w-100">
-        <%- include('./Components/navbar.ejs') %>
+        <%- include('./Components/navbar.ejs') %> <% if (arr.length === 0) { %>
+        <h1 class="text-center mt-2" >No Data Available</h1>
+        <% } %>
 
         <table
           style="width: 99%"
           class="text-center mx-auto table mt-5 table-striped table-bordered"
         >
+          <% if (arr.length > 0) { %>
           <thead>
             <tr>
               <th scope="col">#</th>
@@ -49,19 +52,17 @@
               <th scope="col">Action</th>
             </tr>
           </thead>
-
-
+          <% } %>
 
           <tbody>
-
-          <% arr.forEach((item, index) => { %>
+            <% arr.forEach((item, index) => { %>
             <tr>
-              <th scope="row"> <%= index +1 %></th>
-              <td>  <%= item.fireName %>   <%= item.lastName %>	</td>
-              <td> <%= item.gender %>	</td>
-              <td> <%= item.country %> </td>
-              <td> <%= item.age %> </td>
-              <td> <%= moment(item.updatedAt).fromNow()%> </td>
+              <th scope="row"><%= index +1 %></th>
+              <td><%= item.fireName %> <%= item.lastName %></td>
+              <td><%= item.gender %></td>
+              <td><%= item.country %></td>
+              <td><%= item.age %></td>
+              <td><%= moment(item.updatedAt).fromNow()%></td>
               <td>
                 <a
                   data-bs-toggle="tooltip"
@@ -81,7 +82,11 @@
                 >
                   <i class="bi bi-pencil"></i>
                 </a>
-                <form style="display: inline;" action="/edit/<%= item._id %>?_method=DELETE" method="post">
+                <form
+                  style="display: inline"
+                  action="/edit/<%= item._id %>?_method=DELETE"
+                  method="post"
+                >
                   <button
                     data-bs-toggle="tooltip"
                     data-bs-title="Delete user"
@@ -93,15 +98,7 @@
                 </form>
               </td>
             </tr>
-          <% }) %>
-
-
-            
-      
- 
- 
-      
-      
+            <% }) %>
           </tbody>
         </table>
       </section>
